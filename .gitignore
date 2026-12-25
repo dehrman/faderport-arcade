@@ -4,3 +4,4 @@ site/reel.jpg
 *.zip
 __pycache__/
 video/out/
+video/*.mp4

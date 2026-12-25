@@ -16,7 +16,7 @@ The site is one HTML file with no libraries. It talks to the FaderPort through W
 | `site/` | What gets uploaded |
 | `video/` | Everything that makes the video at the top of the page |
 
-Large files (pictures and video) are in Git LFS, so run `git lfs install` before cloning.
+Pictures are in Git LFS, so run `git lfs install` before cloning.
 
 ## Build
 
@@ -35,6 +35,14 @@ Needs Blender 5.3 and Python with numpy, opencv-python, Pillow and imageio-ffmpe
 3. In `video/`, run `python act.py out/data.json` to work out the hands.
 4. `blender -b --factory-startup -P deck.py -- run 0 3600 1` renders the FaderPort.
 5. `python comp.py reel.mp4` puts it all together. The list `CUT` in it picks which part of each game goes in.
+
+## Contributing
+
+Fixes, new games and hardware reports are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE). The letter outlines in `glyphs.js` and `glyphs3d.js` are the exception: they were traced from fonts that come with Windows and are not covered by it.
 
 ---
 
