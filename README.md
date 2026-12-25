@@ -26,16 +26,6 @@ python web/build.py
 
 This packs everything into `FaderPort Arcade.html` and `site/index.html`. To publish, upload the `site` folder to any static host. The YouTube video's id is `REEL` in `web/arcade/arcade.js`; while it is empty the video stays hidden.
 
-## Making the video
-
-Needs Blender 5.3 and Python with numpy, opencv-python, Pillow and imageio-ffmpeg.
-
-1. Run `python video/server.py` and open `http://127.0.0.1:48641/video/rec.html`.
-2. In the browser console, save the front panel: `await put('panel.png',await panel().convertToBlob())`, then run `film.run(CLIPS.map(c=>c.id))`. This plays each game and records the picture, sound and every control. When it is done, save the logos: `for(const[k,v]of Object.entries(film.logo))await put(k==='site'?'logo.png':'logo_'+k+'.png',await v.c.convertToBlob())`.
-3. In `video/`, run `python act.py out/data.json` to work out the hands.
-4. `blender -b --factory-startup -P deck.py -- run 0 3600 1` renders the FaderPort.
-5. `python comp.py reel.mp4` puts it all together. The list `CUT` in it picks which part of each game goes in.
-
 ## Contributing
 
 Fixes, new games and hardware reports are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
