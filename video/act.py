@@ -56,14 +56,18 @@ def one(job):
     for a,b in zip(cut,cut[1:]):
         for j in(0,1):
             if b-a>3:wr[j,a:b]=smooth(wr[j,a:b],{'tremor':5,'descent':6}.get(fr[0]['c'],3))
-    res=[];miss={}
+    res=[];miss={};last={}
     for n in range(N):
         pp=[]
         for j in(0,1):
             if (P[n]>=1 and j==0) or (P[n]<=0 and j==1):pp.append(None);continue
+            if n and P[n]<P[n-1]:last.clear()
             g=G[j][n];w=wr[j,n,:3];R=rot(wr[j,n,3:]);ang=[a.copy() for a in g['ang']]
             for f,t in g['tg'].items():
-                ang[f],e=H.solve(f,t,R,w)
+                # start from the last frame, so a finger never flips to another way of reaching the same spot
+                old=last.get((j,f)) if g['k']=='fad' else None;ang[f],e=H.solve(f,t,R,w,old)
+                if old is not None and e>4:b,c=H.solve(f,t,R,w);ang[f],e=(b,c) if c<e-3 and abs(b-old).max()<.4 else (ang[f],e)
+                last[j,f]=ang[f]
                 if P[n]>=1 and e>2:M=miss.setdefault((g['k'],f),[0,0]);M[0]+=1;M[1]=max(M[1],round(e,1))
             pp.append((w,wr[j,n,3:],np.array(ang)))
         if pp[0] is None:q=pp[1]
@@ -71,7 +75,11 @@ def one(job):
         else:q=tuple(a+(b-a)*P[n] for a,b in zip(*pp))
         d=0 if pp[0] is None or pp[1] is None else np.sin(np.pi*P[n])*min(26,8+.12*np.linalg.norm(pp[0][0]-pp[1][0]));w=q[0]+np.array([0,-d*.2,d])
         res.append(dict(w=w,e=q[1],ang=q[2],elbow=np.array([w[0]*.55+150,w[1]-245,w[2]*.35-8])))
-    # an unused finger or the whole arm must not jump between frames
+    # ease over any place where a finger snaps to another way of reaching the same spot
+    T=np.array([r['ang'].ravel() for r in res])
+    for i in np.where(np.abs(np.diff(T,axis=0)).max(1)>.35)[0]:
+        a,b=max(0,i-11),min(N,i+13);k=int(np.abs(T[i+1]-T[i]).argmax())//3*3;q=np.linspace(0,1,b-a);q=(q*q*(3-2*q))[:,None];T[a:b,k:k+3]=T[a,k:k+3]*(1-q)+T[b-1,k:k+3]*q
+    for r,t in zip(res,T):r['ang']=t.reshape(5,3)
     A=np.array([[*r['w'],*r['ang'].ravel()] for r in res]);jump=float(np.abs(np.diff(A[:,:3],axis=0)).max())
     return fr[0]['c'],nm,res,miss,round(jump,1)
 def plan(path):

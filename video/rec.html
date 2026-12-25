@@ -46,7 +46,7 @@ figure text{font-family:system-ui,sans-serif;font-weight:700;text-anchor:middle;
 .turn{animation:tb 2.4s ease-in-out infinite}.turn.r{animation:tr 2s linear infinite}.turn.l{animation:tr 2s linear infinite reverse}@keyframes tr{to{transform:rotate(360deg)}}@keyframes tb{0%,100%{transform:rotate(-80deg)}50%{transform:rotate(80deg)}}
 @media(max-width:900px){.home header{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "l" "c" "s" "g";padding:24px 20px;gap:14px}main{padding:18px 14px 30px}#steps{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
-#fp16{display:block;margin-top:8px;font-size:.82em;opacity:.8}</style></head><body><main>
+#fp16{display:block;margin-top:8px;font-size:.82em;opacity:.8}</style></head><body><main><div id="reel" hidden><button id="play"></button></div>
 <header><button id="back" hidden>Back to arcade</button><button id="tune" hidden></button><h1 id="title"></h1>
 <p id="lead">20 games for your PreSonus FaderPort 8, right in your browser. The motorized faders fight back, the buttons light up, and the little screens join in. No FaderPort? Every game works with a mouse too. <span id="fp16">Have a FaderPort 16? Support is experimental, using the first 8 faders.</span></p>
 <button id="connect">Connect FaderPort</button><p id="status" role="status"></p>
