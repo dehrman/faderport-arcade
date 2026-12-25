@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FaderPort Arcade</title>
+<meta name="description" content="20 games you play on a PreSonus FaderPort 8, right in your browser. The motorized faders fight back.">
+<meta property="og:title" content="FaderPort Arcade"><meta property="og:description" content="20 games you play on a PreSonus FaderPort 8, right in your browser. The motorized faders fight back."><meta property="og:url" content="https://faderportarcade.com/"><meta property="og:type" content="website"><meta property="og:site_name" content="FaderPort Arcade"><meta property="og:image" content="https://faderportarcade.com/preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="FaderPort Arcade logo above a colorful FaderPort whose screens spell LETSPLAY, with the Tremor, pinball, Space Invaders and Snake game logos"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#160d33">
+<meta name="color-scheme" content="dark"><meta name="darkreader-lock">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23160a30'/%3E%3Cpath d='M8 6v20M16 6v20M24 6v20' stroke='%235a4a8a' stroke-width='2'/%3E%3Crect x='4' y='15' width='8' height='7' rx='2' fill='%23ff5c8a'/%3E%3Crect x='12' y='7' width='8' height='7' rx='2' fill='%23ffd23a'/%3E%3Crect x='20' y='12' width='8' height='7' rx='2' fill='%233fe0c0'/%3E%3C/svg%3E">
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}
+body{margin:0;color:#f3f0ff;font:18px/1.5 system-ui,"Segoe UI",sans-serif;background:#0d0820}
+body.home{background:linear-gradient(rgba(16,9,40,.66),rgba(16,9,40,.66)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='7'%3E%3Cpath stroke='%23ff3f8e' d='M20 60q18-34 36 0t36 0t36 0'/%3E%3Cpath stroke='%2325d5c8' d='M210 320q18-34 36 0t36 0t36 0'/%3E%3Cpath stroke='%23ffd23a' d='M250 40l44 20l-36 30z'/%3E%3Cpath stroke='%23ff8a2a' d='M40 210l40-22l6 46z'/%3E%3Ccircle stroke='%235a8bff' cx='180' cy='120' r='20'/%3E%3Ccircle stroke='%23ff3f8e' cx='326' cy='190' r='14'/%3E%3Cpath stroke='%2325d5c8' d='M130 250l22-22l22 22l22-22'/%3E%3Cpath stroke='%23a05cff' d='M60 320a26 26 0 1 1 30-26'/%3E%3Cpath stroke='%23ffd23a' d='M150 24v0M320 120v0M110 150v0M230 210v0M20 130v0M170 330v0M340 270v0' stroke-width='11'/%3E%3Cpath stroke='%235a8bff' d='M250 150l30 8M120 300l-12 26'/%3E%3C/svg%3E") #100928}
+main{max-width:1640px;margin:auto;padding:20px 24px 40px}
+button{font:700 18px system-ui,"Segoe UI",sans-serif;background:#ffb840;color:#160a30;border:0;border-radius:10px;padding:12px 22px;cursor:pointer}
+button:hover{background:#ffd07a}button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+h1{margin:0;line-height:0}.logo{display:block;width:100%;height:100%;overflow:visible}
+#status{margin:0;color:#cfc8ea}
+header{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-bottom:18px}header h1{height:64px;width:260px}#status{flex:1 1 280px}#back,#tune{background:#33285c;color:#fff}#back:hover,#tune:hover{background:#463a78}
+#reel,#guide,footer{display:none}
+.home header{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:22px;background:#160d33;border:4px solid #3a2a72;border-radius:26px;padding:34px 40px;margin:8px 0 34px;position:relative}
+.home header::before{content:"";position:absolute;inset:-9px;border-radius:32px;border:10px dotted #ffd98a;pointer-events:none;animation:bulbs 1.1s steps(1) infinite}
+@keyframes bulbs{0%,100%{border-color:#ffe9a8 #ff8a3a #ffe9a8 #ff8a3a}50%{border-color:#ff8a3a #ffe9a8 #ff8a3a #ffe9a8}}
+.home h1{width:100%;max-width:620px;height:auto}.home h1 .logo{height:auto}
+.lt path{animation:slide 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*-.19s)}@keyframes slide{0%,100%{transform:translateY(5px)}50%{transform:translateY(-7px)}}
+.home #reel{display:block;width:100%;max-width:1180px;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000}#reel iframe{width:100%;height:100%;border:0;display:block}
+#play{display:block;position:relative;width:100%;height:100%;padding:0;border-radius:18px;background:#000;overflow:hidden}#play img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}#play:hover img{transform:scale(1.025)}#play:focus-visible{outline-offset:-6px}
+#play svg{position:absolute;left:50%;top:50%;width:clamp(64px,10%,120px);transform:translate(-50%,-50%);filter:drop-shadow(0 6px 18px rgba(0,0,0,.6));transition:transform .2s}#play circle{fill:#ffb840}#play path{fill:#160a30}#play:hover svg{transform:translate(-50%,-50%) scale(1.1)}
+.home #connect{font-size:22px;padding:15px 28px}.home #status:empty{display:none}
+.home.asking #guide{display:block;width:100%;max-width:900px}.home.linked #guide,.nomidi #guide,.nomidi #connect{display:none}
+#guide canvas{width:100%;height:auto;display:block}
+#steps{list-style:none;margin:10px 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:s}#steps li{counter-increment:s;font-size:16px;line-height:1.35;color:#b9b0dc;padding-top:8px;border-top:5px solid #3a2a72}#steps li b{display:block;color:#fff;font-size:18px}#steps li b::before{content:counter(s) ". "}#steps li.now{border-color:#ffd23a;color:#fff}
+#nopop{margin:0;color:#cfc8ea;font-size:16px}#reload{background:none;color:#ffd23a;padding:2px 4px;font-size:16px;text-decoration:underline}
+#games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px 22px;margin-bottom:36px}
+.card,.card:hover{background:#0b0716}.card{display:flex;flex-direction:column;padding:0;text-align:left;color:#ded8f4;font-weight:400;border-radius:18px;overflow:hidden;border:4px solid var(--c);transition:transform .18s,box-shadow .18s;box-shadow:0 10px 0 -2px rgba(0,0,0,.5)}
+.card:hover,.card.pick{transform:translateY(-6px);box-shadow:0 0 0 4px #fff,0 18px 30px rgba(0,0,0,.6)}.card:active{transform:translateY(0)}
+.marquee{display:block;height:128px;padding:10px 26px;background:linear-gradient(var(--a),var(--b));overflow:hidden;border-bottom:4px solid var(--c)}
+.card:hover .logo{animation:zoom .5s ease-in-out infinite alternate}@keyframes zoom{to{transform:scale(1.06)}}
+.screen{display:block;margin:12px 12px 0;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:1600/860}.screen canvas{width:100%;height:100%;display:block}
+.tag{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:12px 18px 16px;font-size:17px;line-height:1.4}.tag b{color:var(--c);filter:brightness(1.25);font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums}
+.home footer{display:block;background:#160d33;border-radius:14px;padding:14px 22px;color:#b9b0dc;font-size:16px}footer p{margin:0}
+#stage{width:100%;max-height:78vh;object-fit:contain;display:block;margin-bottom:16px}
+svg#fp{width:100%;height:auto;display:block;touch-action:none;user-select:none}svg#fp.small{max-width:900px;margin:auto}
+#fp text{font-family:"Segoe UI",system-ui,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#fp .lcd text{font-family:Arial,sans-serif}.b,.cap,.knob{cursor:pointer}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin:24px 0 0}dl>div{background:#160d33;border:3px solid #3a2a72;border-radius:16px;padding:16px 20px}dt{color:#ffd23a;font-weight:800;font-size:22px;line-height:1.2}dd{margin:10px 0 0;color:#ded8f4}dd p{margin:0}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}figure{margin:0;background:#22252d;border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;max-width:100%}figure svg{max-width:100%;height:auto}figcaption{font-size:16px;line-height:1.3;color:#cfd3de;text-align:center;padding:4px 0 2px;max-width:236px}
+figure text{font-family:system-ui,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.mv{animation:1.8s ease-in-out infinite;animation-delay:var(--d)}.up{animation-name:up}.down{animation-name:down}.both{animation-name:both}@keyframes up{0%,15%{transform:translateY(30px)}55%,100%{transform:translateY(-30px)}}@keyframes down{0%,15%{transform:translateY(-30px)}55%,100%{transform:translateY(30px)}}@keyframes both{0%,100%{transform:translateY(28px)}50%{transform:translateY(-28px)}}
+.lit{animation:blink 1.2s steps(1) infinite}@keyframes blink{0%,100%{opacity:1}60%{opacity:.45}}.press{transform-origin:center;transform-box:fill-box;animation:push 1.3s ease-in-out infinite}@keyframes push{0%,40%,100%{transform:scale(1)}55%{transform:scale(.86)}}
+.turn{animation:tb 2.4s ease-in-out infinite}.turn.r{animation:tr 2s linear infinite}.turn.l{animation:tr 2s linear infinite reverse}@keyframes tr{to{transform:rotate(360deg)}}@keyframes tb{0%,100%{transform:rotate(-80deg)}50%{transform:rotate(80deg)}}
+@media(max-width:900px){.home header{padding:24px 20px;gap:16px}main{padding:18px 14px 30px}#steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}</style></head><body><main>
+<header><button id="back" hidden>Back to arcade</button><button id="tune" hidden></button><h1 id="title"></h1>
+<div id="reel" hidden><button id="play" aria-label="Play the FaderPort Arcade video"><img src="reel.jpg" alt="" width="1920" height="1080"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/><path d="M40 28v44l36-22z"/></svg></button></div>
+<button id="connect">Connect FaderPort</button><p id="status" role="status"></p>
+<section id="guide" aria-label="How connecting works"><canvas id="guidepic" width="1500" height="840" role="img" aria-label="Animation: a cursor clicks Allow on the browser's MIDI pop-up, a signal runs down the USB cable, and the FaderPort's faders start dancing."></canvas>
+<ol id="steps"><li><b>A pop-up appears</b>Your browser asks to control MIDI devices. That means your FaderPort.</li><li><b>Click Allow</b>It lets this page move the faders and read your hands.</li><li><b>It comes alive</b>Your faders wave hello, and you're ready to play.</li></ol>
+<p id="nopop">Don't see the pop-up? <button id="reload">Reload the page</button> and it should come back.</p></section></header>
+<nav id="games" aria-label="Games"></nav>
+<canvas id="stage" width="1600" height="860" hidden aria-label="Game picture"></canvas>
+<svg id="fp" viewBox="40 16 1840 814" role="group" aria-label="Playable FaderPort 8"></svg>
+<dl id="how"></dl>
+<footer><p>Have a FaderPort 16? Support is experimental, using the first 8 faders.</p><p>An independent fan project for the FaderPort 8 and 16. Not affiliated with or endorsed by PreSonus, or by the makers of the classic games that inspired these.</p></footer></main>
+<script src="deck.js"></script>
+<script src="sound.js"></script>
+<script src="themes.js"></script>
+<script src="arcade.js"></script>
+<script src="kit.js"></script>
+<script src="controls.js"></script>
+<script src="glyphs.js"></script>
+<script src="logos.js"></script>
+<script src="teaser.js"></script>
+<script src="games/tremor.js"></script>
+<script src="games/page1.js"></script>
+<script src="games/page2.js"></script>
+<script src="games/page3.js"></script>
+<script src="g3.js"></script>
+<script src="glyphs3d.js"></script>
+<script src="games3d/mixdoom.js"></script>
+<script src="games3d/descent.js"></script>
+<script src="games3d/chamber.js"></script>
+<script src="games3d/island.js"></script>
+<script>start()</script>
+</body></html>

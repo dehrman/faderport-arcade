@@ -1,0 +1,2 @@
+
+swell:{f:'K',t:['SWELL'],fill:['#ffffff','#7ff0e4','#1a9fc0'],ol:['#0b2f5a',9],ex:['#0b2f5a',0,2,5],y:i=>-20*Math.sin(i*1.35+.4),r:i=>-9*Math.cos(i*1.35+.4),over:P('M-150 26Q-120 4-90 26T-30 26T30 26T90 26T150 26','','#ffe04a',7),bg:['#ff8aa0','#ffc27a'],c:'#2fd6cf'},

@@ -1,0 +1,6 @@
+FaderPort Arcade.html
+site/index.html
+site/reel.jpg
+*.zip
+__pycache__/
+video/out/
