@@ -48,7 +48,7 @@ async function link(){if(!access||away)return;const o=pickFP(access.outputs),i=p
   try{await o.open();await i.open();if(away||port===o)return}catch{$('connect').hidden=false;return say('Another program is using the FaderPort. Close your DAW, then connect again.')}
   port=o;i.onmidimessage=e=>{const b=e.data;if(dev.id===0x16&&spare(b))return;if((b[0]&0xF0)===0xB0&&!decode(b))say('Unknown FaderPort control: '+[...b].map(x=>x.toString(16).padStart(2,'0')).join(' ')+'');input(b)};dev.id=is16(o)?0x16:2;dev.attach(o);if(!cab)hello=performance.now();$('connect').hidden=true;layout();hint()}
 const midi=async()=>{try{return(await navigator.permissions.query({name:'midi',sysex:true})).state}catch{return'prompt'}};
-const REEL='';   // the YouTube video's id. The player loads only when someone presses play
+const REEL='AyztHFt8SjM';   // the YouTube video's id. The player loads only when someone presses play
 $('reel').hidden=!REEL;$('play').onclick=()=>{const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${REEL}?autoplay=1&rel=0`;f.title='FaderPort Arcade video';f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.dataset.reel='1';$('play').hidden=true;$('reel').append(f)};
 const hush=()=>{$('reel').querySelector('iframe')?.remove();$('play').hidden=false};
 async function connect(){if(!navigator.requestMIDIAccess)return say('This browser cannot reach a FaderPort. Use Chrome, Brave or Edge on a computer, or play with the mouse.');
