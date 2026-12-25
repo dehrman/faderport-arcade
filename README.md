@@ -24,7 +24,7 @@ Pictures are in Git LFS, so run `git lfs install` before cloning.
 python web/build.py
 ```
 
-This packs everything into `FaderPort Arcade.html` and `site/index.html`. To publish, upload the `site` folder to any static host. The YouTube video's id is `REEL` in `web/arcade/arcade.js`; while it is empty the video stays hidden.
+This packs everything into `FaderPort Arcade.html` and `site/index.html`. To publish, upload the `site` folder to any static host.
 
 ## Contributing
 
